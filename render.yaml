@@ -1,22 +1,37 @@
+
 services:
   - type: web
     name: prakash-electronic
     runtime: python
+    plan: starter
+
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+
     preDeployCommand: python manage.py migrate
-    startCommand: gunicorn config.wsgi:application
+
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+
     envVars:
       - key: SECRET_KEY
         generateValue: true
+
+      - key: DEBUG
+        value: "0"
+
       - key: ALLOWED_HOSTS
         value: prakash-electronic.onrender.com,prakashelectronic.com.np,www.prakashelectronic.com.np
+
       - key: CSRF_TRUSTED_ORIGINS
         value: https://prakashelectronic.com.np,https://www.prakashelectronic.com.np
+
       - key: DATABASE_URL
         fromDatabase:
           name: prakash-db
           property: connectionString
+
       - key: PYTHON_VERSION
         value: 3.12.10
+
 databases:
   - name: prakash-db
+    plan: basic-256mb
