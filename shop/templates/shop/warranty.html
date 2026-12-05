@@ -1,0 +1,8 @@
+{% extends 'shop/base.html' %}{% block title %}Warranty Policy | Prakash Electronic{% endblock %}{% block body %}
+<section class="page">
+  <h1>Warranty Policy</h1>
+  <p class="subnav"><a href="{% url 'faq' %}">FAQ</a> · <a href="{% url 'warranty' %}">Warranty Policy</a> · <a href="{% url 'shipping' %}">Shipping &amp; Delivery</a> · <a href="{% url 'contact' %}">Contact Us</a></p>
+  <h2>Warranty Information</h2>
+  <p>{{ content.warranty_text }}</p>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'shop/base.html' %}{% block title %}Contact Us | Prakash Electronic{% endblock %}{% block body %}
+<section class="page">
+  <h1>Contact Us</h1>
+  <p class="subnav"><a href="{% url 'faq' %}">FAQ</a> · <a href="{% url 'warranty' %}">Warranty Policy</a> · <a href="{% url 'shipping' %}">Shipping &amp; Delivery</a> · <a href="{% url 'contact' %}">Contact Us</a></p>
+  <p><strong>Phone:</strong> {{ content.contact_text }}</p>
+  {% if content.email %}<p><strong>Email:</strong> <a href="mailto:{{ content.email }}">{{ content.email }}</a></p>{% endif %}
+  <p><strong>Location:</strong> {{ content.location }}</p>
+  <a class="btn" href="tel:{{ content.phone }}">Call now</a>
+</section>
+{% endblock %}

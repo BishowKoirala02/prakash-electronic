@@ -1,0 +1,10 @@
+{% extends 'shop/base.html' %}{% block title %}FAQ | Prakash Electronic{% endblock %}{% block body %}
+<section class="page">
+  <h1>Customer Support</h1>
+  <p class="subnav"><a href="{% url 'faq' %}">FAQ</a> · <a href="{% url 'warranty' %}">Warranty Policy</a> · <a href="{% url 'shipping' %}">Shipping &amp; Delivery</a> · <a href="{% url 'contact' %}">Contact Us</a></p>
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>How can I place an order?</summary><p>Add the products you want to your <a href="{% url 'enquiry' %}">enquiry list</a>, then call our sales team on {{ content.contact_text }} to confirm price, availability and delivery.</p></details>
+  <details><summary>What payment methods are available?</summary><p>Please contact our team to confirm the payment methods available for your order.</p></details>
+  <details><summary>How do I track my shipment?</summary><p>Call our team on {{ content.contact_text }} with your name and the product ordered, and we will update you on your delivery.</p></details>
+</section>
+{% endblock %}

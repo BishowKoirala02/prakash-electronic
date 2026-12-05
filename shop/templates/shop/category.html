@@ -1,0 +1,11 @@
+{% extends 'shop/base.html' %}{% block title %}{{ cat.name }} | Prakash Electronic{% endblock %}{% block body %}
+<section class="page wide">
+  <h1>{{ cat.name }}</h1>
+  {% if cat.intro %}<p>{{ cat.intro }}</p>{% endif %}
+  <div class="filters">
+    <a class="btn" href="{% url 'home' %}#shop">All categories</a>
+    {% for c in categories %}<a class="btn" href="{% url 'category' c.pk %}">{{ c.name }}</a>{% endfor %}
+  </div>
+  <div class="products">{% for p in products %}{% include 'shop/card.html' %}{% empty %}<p>No products listed in this category yet. Contact our sales team for available models.</p>{% endfor %}</div>
+</section>
+{% endblock %}

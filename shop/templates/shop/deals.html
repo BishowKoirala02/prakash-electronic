@@ -1,0 +1,9 @@
+{% extends 'shop/base.html' %}{% block title %}Deals & Promotions | Prakash Electronic{% endblock %}{% block body %}
+<section class="page">
+  <h1>Deals &amp; Promotions</h1>
+  <h2>Ongoing Offers</h2>
+  <p>{{ content.offer_text }}</p>
+  <div class="products">{% for p in products %}{% include 'shop/card.html' %}{% empty %}<p>No listed offers right now. Contact our team to ask about current promotions.</p>{% endfor %}</div>
+  <a class="btn" href="tel:{{ content.phone }}">Call {{ content.phone }}</a>
+</section>
+{% endblock %}

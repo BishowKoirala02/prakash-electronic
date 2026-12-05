@@ -1,0 +1,7 @@
+{% extends 'shop/base.html' %}{% block title %}Shipping & Delivery | Prakash Electronic{% endblock %}{% block body %}
+<section class="page">
+  <h1>Shipping &amp; Delivery</h1>
+  <p class="subnav"><a href="{% url 'faq' %}">FAQ</a> · <a href="{% url 'warranty' %}">Warranty Policy</a> · <a href="{% url 'shipping' %}">Shipping &amp; Delivery</a> · <a href="{% url 'contact' %}">Contact Us</a></p>
+  <p>{{ content.shipping_text }}</p>
+</section>
+{% endblock %}

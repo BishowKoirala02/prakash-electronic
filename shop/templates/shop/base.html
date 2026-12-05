@@ -1,1 +1,32 @@
-{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{ content.seo_description }}"><title>{% block title %}Prakash Electronic{% endblock %}</title><link rel="stylesheet" href="{% static 'shop/style.css' %}"></head><body><div class="top">Electronics • Home Appliances • Technology <a href="tel:{{ content.phone }}">Call {{ content.phone }}</a></div><header><a class="brand" href="{% url 'home' %}"><img src="{% static 'shop/logo.jpeg' %}" alt="Prakash Electronic logo"><span>PRAKASH<small>ELECTRONIC</small></span></a><form class="search" action="{% url 'home' %}"><label for="q">Search products</label><input id="q" name="q" value="{{ q }}" placeholder="Search brand or model"><button>Search</button></form><a class="btn" href="{% url 'enquiry' %}">Enquiry list ({{ count }})</a></header><nav><a href="{% url 'home' %}">Home</a><a href="{% url 'home' %}#shop">Shop</a><a href="{% url 'home' %}#offers">Offers</a><a href="{% url 'home' %}#about">About us</a><a href="{% url 'home' %}#support">Support</a></nav><main>{% block body %}{% endblock %}</main><footer><strong>Prakash Electronic</strong><p>{{ content.slogan }}</p><a href="{% url 'admin:index' %}">Staff login</a></footer></body></html>
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{ content.seo_description }}">
+<title>{% block title %}Prakash Electronic{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'shop/style.css' %}">
+</head>
+<body>
+<div class="top">Electronics • Home Appliances • Technology <a href="tel:{{ content.phone }}">Call {{ content.phone }}</a></div>
+<header>
+  <a class="brand" href="{% url 'home' %}"><img src="{% static 'shop/logo.jpeg' %}" alt="Prakash Electronic logo"><span>PRAKASH<small>ELECTRONIC</small></span></a>
+  <form class="search" action="{% url 'home' %}"><label for="q">Search products</label><input id="q" name="q" value="{{ q }}" placeholder="Search brand or model"><button>Search</button></form>
+  <a class="btn" href="{% url 'enquiry' %}">Enquiry list ({{ count }})</a>
+</header>
+<nav>
+  <a href="{% url 'home' %}">Home</a>
+  <a href="{% url 'about' %}">About Us</a>
+  <a href="{% url 'home' %}#shop">Product Categories</a>
+  <a href="{% url 'deals' %}">Deals &amp; Promotions</a>
+  <a href="{% url 'faq' %}">Customer Support</a>
+  <a href="{% url 'contact' %}">Contact Us</a>
+</nav>
+<main>{% block body %}{% endblock %}</main>
+<footer>
+  <div><strong>Prakash Electronic</strong><p>{{ content.slogan }}</p><p>{{ content.location }}<br>{{ content.contact_text }}</p></div>
+  <div><strong>Customer Support</strong><p><a href="{% url 'faq' %}">FAQ</a><br><a href="{% url 'warranty' %}">Warranty Policy</a><br><a href="{% url 'shipping' %}">Shipping &amp; Delivery</a><br><a href="{% url 'contact' %}">Contact Us</a></p></div>
+  <div><a href="{% url 'admin:index' %}">Staff login</a></div>
+</footer>
+</body>
+</html>
